@@ -572,7 +572,7 @@ pub fn symlink(target~ : StringView, path : StringView) -> Unit raise FsError {
 pub async fn read_file(path : StringView) -> &@io.Data {
   let file = open(path, mode=ReadOnly)
   defer file.close()
-  file.read_all()
+  @io.Reader::read_all(file)
 }
 
 ///|
@@ -596,7 +596,7 @@ pub async fn write_file(
 ) -> Unit {
   let file = open(path, mode=WriteOnly, sync~, append~, create~, truncate~)
   defer file.close()
-  file.write(data)
+  @io.Writer::write(file, data)
 }
 
 ///|
