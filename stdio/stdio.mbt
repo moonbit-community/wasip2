@@ -37,6 +37,9 @@ pub impl @io.Reader for Input with _get_internal_buffer(self) {
 struct Output(@streams.OutputStream)
 
 ///|
+pub extend Output with @io.Writer::{write}
+
+///|
 pub impl @io.Writer for Output with write_once(self, buf, offset~, len~) {
   let mut can_write = self.0.check_write().unwrap_or_error()
   if can_write == 0 {
